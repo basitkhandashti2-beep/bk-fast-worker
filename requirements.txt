@@ -1,0 +1,9 @@
+# BK Fast Worker - direct dependencies, pinned.
+#
+# chatterbox-tts 0.1.7 pins its own heavy stack in its pyproject.toml
+# (torch==2.6.0, torchaudio==2.6.0, transformers==5.2.0, librosa==0.11.0,
+# diffusers==0.29.0, safetensors==0.5.3, numpy<2 on Python < 3.13, plus
+# resemble-perth from git), so those arrive transitively at exactly the
+# versions Resemble AI tested. Only the two direct deps are pinned here.
+chatterbox-tts==0.1.7
+runpod==2.4.0
