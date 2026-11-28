@@ -6,4 +6,9 @@
 # resemble-perth from git), so those arrive transitively at exactly the
 # versions Resemble AI tested. Only the two direct deps are pinned here.
 chatterbox-tts==0.1.7
-runpod==2.4.0
+# runpod is pinned to 1.7.13, NOT 2.x: runpod 2.x requires tomlkit>=0.15.2
+# while gradio (pulled in by chatterbox-tts) requires tomlkit<0.14.0 — the
+# resolver cannot satisfy both (the first RunPod image build failed on
+# exactly this). runpod 1.7.13 accepts tomlkit>=0.12.2, so tomlkit 0.13.x
+# satisfies both sides.
+runpod==1.7.13
